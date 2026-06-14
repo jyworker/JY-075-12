@@ -742,6 +742,20 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withFieldName("ValueOfConvenienceFeePercentage");
 
     /**
+     * Point of Initiation Method and Transaction Amount
+     *
+     * If PointOfInitiationMethod is "11" (static QR code), TransactionAmount must be null.
+     * If PointOfInitiationMethod is "12" (dynamic QR code), TransactionAmount is allowed.
+     */
+    ruleFor(merchantPresentMode -> merchantPresentMode)
+
+      .must(nullValue(of(MerchantPresentedMode::getTransactionAmount)))
+        .when(stringEquals(of(MerchantPresentedMode::getPointOfInitiationMethod).andThen(TagLengthString::getValue), "11"))
+        .withMessage("When PointOfInitiationMethod is '11' TransactionAmount must be null")
+        .withAttempedValue(of(MerchantPresentedMode::getTransactionAmount))
+        .withFieldName("TransactionAmount");
+
+    /**
      *
      */
     ruleFor("MerchantAccountInformation", MerchantPresentedMode::getMerchantAccountInformation)

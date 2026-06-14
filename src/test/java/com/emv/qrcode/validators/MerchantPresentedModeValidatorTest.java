@@ -16,6 +16,7 @@
 
 package com.emv.qrcode.validators;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,65 @@ public class MerchantPresentedModeValidatorTest {
     assertTrue(validationResult.isValid());
   }
 
+  @Test
+  public void testSuccessValidateWhenPointOfInitiationMethod11WithoutTransactionAmount() {
+    final MerchantPresentedMode merchantPresentMode = getValidMerchantPresentMode();
+    merchantPresentMode.setPointOfInitiationMethod("11");
+    merchantPresentMode.setTransactionAmount(null);
+    merchantPresentMode.setTipOrConvenienceIndicator(null);
+    merchantPresentMode.setValueOfConvenienceFeeFixed(null);
+
+    final ValidationResult validationResult = MerchantPresentedModeValidate.validate(merchantPresentMode);
+
+    assertTrue(validationResult.isValid());
+  }
+
+  @Test
+  public void testFailValidateWhenPointOfInitiationMethod11WithTransactionAmount() {
+    final MerchantPresentedMode merchantPresentMode = getValidMerchantPresentMode();
+    merchantPresentMode.setPointOfInitiationMethod("11");
+    merchantPresentMode.setTransactionAmount("23.72");
+
+    final ValidationResult validationResult = MerchantPresentedModeValidate.validate(merchantPresentMode);
+
+    assertFalse(validationResult.isValid());
+  }
+
+  @Test
+  public void testSuccessValidateWhenPointOfInitiationMethod12WithTransactionAmount() {
+    final MerchantPresentedMode merchantPresentMode = getValidMerchantPresentMode();
+    merchantPresentMode.setPointOfInitiationMethod("12");
+    merchantPresentMode.setTransactionAmount("23.72");
+
+    final ValidationResult validationResult = MerchantPresentedModeValidate.validate(merchantPresentMode);
+
+    assertTrue(validationResult.isValid());
+  }
+
+  @Test
+  public void testSuccessValidateWhenPointOfInitiationMethod12WithoutTransactionAmount() {
+    final MerchantPresentedMode merchantPresentMode = getValidMerchantPresentMode();
+    merchantPresentMode.setPointOfInitiationMethod("12");
+    merchantPresentMode.setTransactionAmount(null);
+    merchantPresentMode.setTipOrConvenienceIndicator(null);
+    merchantPresentMode.setValueOfConvenienceFeeFixed(null);
+
+    final ValidationResult validationResult = MerchantPresentedModeValidate.validate(merchantPresentMode);
+
+    assertTrue(validationResult.isValid());
+  }
+
+  @Test
+  public void testSuccessValidateWhenPointOfInitiationMethodNullWithTransactionAmount() {
+    final MerchantPresentedMode merchantPresentMode = getValidMerchantPresentMode();
+    merchantPresentMode.setPointOfInitiationMethod(null);
+    merchantPresentMode.setTransactionAmount("23.72");
+
+    final ValidationResult validationResult = MerchantPresentedModeValidate.validate(merchantPresentMode);
+
+    assertTrue(validationResult.isValid());
+  }
+
   private MerchantPresentedMode getValidMerchantPresentMode() {
     final AdditionalDataFieldTemplate additionalDataField = getAddtionalDataField();
     final MerchantAccountInformationTemplate merchantAccountInformation = getMerchanAccountInformation();
@@ -61,7 +121,7 @@ public class MerchantPresentedModeValidatorTest {
     merchantPresentMode.setMerchantInformationLanguage(merchantInformationLanguage);
     merchantPresentMode.setMerchantName("BEST TRANSPORT");
     merchantPresentMode.setPayloadFormatIndicator("01");
-    merchantPresentMode.setPointOfInitiationMethod("11");
+    merchantPresentMode.setPointOfInitiationMethod("12");
     merchantPresentMode.setPostalCode("1234567");
     merchantPresentMode.setTipOrConvenienceIndicator("02");
     merchantPresentMode.setTransactionAmount("23.72");

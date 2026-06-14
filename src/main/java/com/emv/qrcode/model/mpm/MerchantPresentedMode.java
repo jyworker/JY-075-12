@@ -123,7 +123,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param payloadFormatIndicator the payload format indicator value
    */
   public final void setPayloadFormatIndicator(final String payloadFormatIndicator) {
-    this.payloadFormatIndicator = new TagLengthString(MerchantPresentedModeCodes.ID_PAYLOAD_FORMAT_INDICATOR, payloadFormatIndicator);
+    if (payloadFormatIndicator == null) {
+      this.payloadFormatIndicator = null;
+    } else {
+      this.payloadFormatIndicator = new TagLengthString(MerchantPresentedModeCodes.ID_PAYLOAD_FORMAT_INDICATOR, payloadFormatIndicator);
+    }
   }
 
   /**
@@ -132,7 +136,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param pointOfInitiationMethod the point of initiation method value
    */
   public final void setPointOfInitiationMethod(final String pointOfInitiationMethod) {
-    this.pointOfInitiationMethod = new TagLengthString(MerchantPresentedModeCodes.ID_POINT_OF_INITIATION_METHOD, pointOfInitiationMethod);
+    if (pointOfInitiationMethod == null) {
+      this.pointOfInitiationMethod = null;
+    } else {
+      this.pointOfInitiationMethod = new TagLengthString(MerchantPresentedModeCodes.ID_POINT_OF_INITIATION_METHOD, pointOfInitiationMethod);
+    }
   }
 
   /**
@@ -141,7 +149,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param merchantCategoryCode the merchant category code value
    */
   public final void setMerchantCategoryCode(final String merchantCategoryCode) {
-    this.merchantCategoryCode = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_CATEGORY_CODE, merchantCategoryCode);
+    if (merchantCategoryCode == null) {
+      this.merchantCategoryCode = null;
+    } else {
+      this.merchantCategoryCode = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_CATEGORY_CODE, merchantCategoryCode);
+    }
   }
 
   /**
@@ -150,7 +162,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param transactionCurrency the transaction currency code (ISO 4217)
    */
   public final void setTransactionCurrency(final String transactionCurrency) {
-    this.transactionCurrency = new TagLengthString(MerchantPresentedModeCodes.ID_TRANSACTION_CURRENCY, transactionCurrency);
+    if (transactionCurrency == null) {
+      this.transactionCurrency = null;
+    } else {
+      this.transactionCurrency = new TagLengthString(MerchantPresentedModeCodes.ID_TRANSACTION_CURRENCY, transactionCurrency);
+    }
   }
 
   /**
@@ -159,7 +175,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param transactionAmount the transaction amount value
    */
   public final void setTransactionAmount(final String transactionAmount) {
-    this.transactionAmount = new TagLengthString(MerchantPresentedModeCodes.ID_TRANSACTION_AMOUNT, transactionAmount);
+    if (transactionAmount == null) {
+      this.transactionAmount = null;
+    } else {
+      this.transactionAmount = new TagLengthString(MerchantPresentedModeCodes.ID_TRANSACTION_AMOUNT, transactionAmount);
+    }
   }
 
   /**
@@ -168,7 +188,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param tipOrConvenienceIndicator the tip or convenience indicator value
    */
   public final void setTipOrConvenienceIndicator(final String tipOrConvenienceIndicator) {
-    this.tipOrConvenienceIndicator = new TagLengthString(MerchantPresentedModeCodes.ID_TIP_OR_CONVENIENCE_INDICATOR, tipOrConvenienceIndicator);
+    if (tipOrConvenienceIndicator == null) {
+      this.tipOrConvenienceIndicator = null;
+    } else {
+      this.tipOrConvenienceIndicator = new TagLengthString(MerchantPresentedModeCodes.ID_TIP_OR_CONVENIENCE_INDICATOR, tipOrConvenienceIndicator);
+    }
   }
 
   /**
@@ -177,7 +201,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param valueOfConvenienceFeeFixed the fixed convenience fee value
    */
   public final void setValueOfConvenienceFeeFixed(final String valueOfConvenienceFeeFixed) {
-    this.valueOfConvenienceFeeFixed = new TagLengthString(MerchantPresentedModeCodes.ID_VALUE_OF_CONVENIENCE_FEE_FIXED, valueOfConvenienceFeeFixed);
+    if (valueOfConvenienceFeeFixed == null) {
+      this.valueOfConvenienceFeeFixed = null;
+    } else {
+      this.valueOfConvenienceFeeFixed = new TagLengthString(MerchantPresentedModeCodes.ID_VALUE_OF_CONVENIENCE_FEE_FIXED, valueOfConvenienceFeeFixed);
+    }
   }
 
   /**
@@ -186,7 +214,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param valueOfConvenienceFeePercentage the convenience fee percentage value
    */
   public final void setValueOfConvenienceFeePercentage(final String valueOfConvenienceFeePercentage) {
-    this.valueOfConvenienceFeePercentage = new TagLengthString(MerchantPresentedModeCodes.ID_VALUE_OF_CONVENIENCE_FEE_PERCENTAGE, valueOfConvenienceFeePercentage);
+    if (valueOfConvenienceFeePercentage == null) {
+      this.valueOfConvenienceFeePercentage = null;
+    } else {
+      this.valueOfConvenienceFeePercentage = new TagLengthString(MerchantPresentedModeCodes.ID_VALUE_OF_CONVENIENCE_FEE_PERCENTAGE, valueOfConvenienceFeePercentage);
+    }
   }
 
   /**
@@ -195,7 +227,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param countryCode the country code (ISO 3166-1 alpha-2)
    */
   public final void setCountryCode(final String countryCode) {
-    this.countryCode = new TagLengthString(MerchantPresentedModeCodes.ID_COUNTRY_CODE, countryCode);
+    if (countryCode == null) {
+      this.countryCode = null;
+    } else {
+      this.countryCode = new TagLengthString(MerchantPresentedModeCodes.ID_COUNTRY_CODE, countryCode);
+    }
   }
 
   /**
@@ -204,7 +240,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param merchantName the merchant name
    */
   public final void setMerchantName(final String merchantName) {
-    this.merchantName = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_NAME, merchantName);
+    if (merchantName == null) {
+      this.merchantName = null;
+    } else {
+      this.merchantName = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_NAME, merchantName);
+    }
   }
 
   /**
@@ -213,7 +253,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param merchantCity the merchant city
    */
   public final void setMerchantCity(final String merchantCity) {
-    this.merchantCity = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_CITY, merchantCity);
+    if (merchantCity == null) {
+      this.merchantCity = null;
+    } else {
+      this.merchantCity = new TagLengthString(MerchantPresentedModeCodes.ID_MERCHANT_CITY, merchantCity);
+    }
   }
 
   /**
@@ -222,7 +266,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param postalCode the postal code
    */
   public final void setPostalCode(final String postalCode) {
-    this.postalCode = new TagLengthString(MerchantPresentedModeCodes.ID_POSTAL_CODE, postalCode);
+    if (postalCode == null) {
+      this.postalCode = null;
+    } else {
+      this.postalCode = new TagLengthString(MerchantPresentedModeCodes.ID_POSTAL_CODE, postalCode);
+    }
   }
 
   /**
@@ -231,7 +279,11 @@ public class MerchantPresentedMode implements Serializable {
    * @param cRC the CRC value
    */
   public final void setCRC(final String cRC) {
-    this.cRC = new TagLengthString(MerchantPresentedModeCodes.ID_CRC, cRC);
+    if (cRC == null) {
+      this.cRC = null;
+    } else {
+      this.cRC = new TagLengthString(MerchantPresentedModeCodes.ID_CRC, cRC);
+    }
   }
 
   /**
